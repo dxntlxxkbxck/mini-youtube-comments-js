@@ -158,3 +158,44 @@ const handleReplyToggle = (commentEl) => {
 	const replyForm = commentEl.querySelector('.reply-form');
 	replyForm.style.display = replyForm.style.display === 'none' ? 'flex' : 'none';
 };
+
+// отправка ответа
+const handleSubmitReply = (commentEl, parentId) => {
+	const replyInput = commentEl.querySelector('.reply-form input');
+	const text = replyInput.value.trim();
+	
+	if (!text) return;
+	
+	// создаём ответ
+	const newReply = createReply(parentId, text);
+	
+	// добавляем в данные
+	const commentId = parseInt(commentEl.getAttribute('data-id'));
+	comments = comments.map(comment => 
+		comment.id === commentId 
+			? { ...comment, replies: [newReply, ...comment.replies] }
+			: comment
+	);
+	
+	// рендерим и добавляем ответ в дом
+	const repliesContainer = commentEl.querySelector('.replies');
+	const replyEl = renderReply(newReply);
+	repliesContainer.insertBefore(replyEl, repliesContainer.firstChild);
+	
+	// скрываем форму и очищаем
+	replyInput.value = '';
+	handleReplyToggle(commentEl);
+	
+	console.log('Ответ добавлен:', newReply);
+};
+
+// рендер начальных комментариев
+const renderInitialComments = (container) => {
+	comments.forEach(comment => {
+		const commentEl = renderComment(comment);
+		container.appendChild(commentEl);
+	});
+};
+
+// запуск приложения при загрузке дом
+document.addEventListener('DOMContentLoaded', initApp);
