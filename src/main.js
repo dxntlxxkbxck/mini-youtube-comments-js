@@ -27,5 +27,28 @@ const initApp = () => {
 	// находим элементы дом
 	const commentForm = document.getElementById('comment-form');
 	const commentsSection = document.getElementById('comments');
-	const commentsTextarea = document.getElementById('comments-text');
+	const commentTextarea = document.getElementById('comments-text');
+
+	// обрабатываем форму добавления комментария
+	commentForm.addEventListener('submit', (event) => {
+		event.preventDefault(); // предотвращаем перезагрузку страницы
+
+		const text = commentTextarea.ariaValueMax.trim();
+		if (!text) return; // игнорируем пустые комменты
+
+		// создаем новый коммент
+		const newComment = createComment(text);
+
+		// добавляем в данные 
+		comments = [newComment, ...comments]; // добавляем в начало
+
+		// рендерим и добавляем в дом
+		const commentEl = renderComment(newComment);
+		commentsSection.insertBefore(commentEl, commentsSection.firstChild);
+
+		// чистим форму
+		commentTextarea.value = '';
+
+		console.log('Новый комментарий добавлен:', newComment);
+	});
 }
