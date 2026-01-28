@@ -65,4 +65,16 @@ export const renderComment = (comment) => {
 	replyBtn.className = 'reply-btn';
 	reply.textContent = 'Ответить';
 	actionsEl.appendChild(replyBtn);
+
+	// кнопка удаления
+	const deleteBtn = document.createElement('button');
+	deleteBtn.className = 'delete-btn';
+	deleteBtn.textContent = 'Удалить';
+	actionsEl.appendChild(deleteBtn);
+
+	commentEl.appendChild(actionsEl);
+
+	// контейнер для ответов
+	const repliesContainer = document.createElement('div');
+	
 }
