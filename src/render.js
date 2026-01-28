@@ -110,3 +110,5 @@ export const renderComment = (comment) => {
 	return commentEl;
 };
 
+// тесты
+console.log('renderReply и renderComment готовы!');
