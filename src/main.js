@@ -152,3 +152,9 @@ const handleDelete = (id, type) => {
 	
 	console.log('удалён элемент ID:', id);
 };
+
+// показать/скрыть форму ответа
+const handleReplyToggle = (commentEl) => {
+	const replyForm = commentEl.querySelector('.reply-form');
+	replyForm.style.display = replyForm.style.display === 'none' ? 'flex' : 'none';
+};
