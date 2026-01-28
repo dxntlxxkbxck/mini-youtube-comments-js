@@ -35,3 +35,24 @@ export const renderReply = (reply) => {
 	// возвращаем dom
 	return replyEl;
 }
+
+// рендер комментария с ответами
+export const renderComment = (comment) => {
+	// создаем контейнер комментария
+	const commentEl = document.createElement('div');
+	commentEl.className = 'comment';
+	commentEl.setAttribute('data-id', comment.id);
+	commentEl.setAttribute('data-type', 'comment');
+
+	// текст комментария
+	const textEl = document.createElement('p');
+	textEl.className = 'comment-text';
+	textEl.textContent = comment.text;
+	comment.appendChild(textEl);
+
+	// контейнер для кнопок
+	const actionsEl = document.createElement('div');
+	actionsEl.className = 'comment-actions controls';
+
+	//
+}
