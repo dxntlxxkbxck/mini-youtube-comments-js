@@ -106,5 +106,7 @@ export const renderComment = (comment) => {
 		repliesContainer.appendChild(replyEl);
 	});
 
-	// 
-}
+	// возвращаем дом элемент
+	return commentEl;
+};
+
