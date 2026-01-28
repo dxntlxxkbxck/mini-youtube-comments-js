@@ -15,8 +15,17 @@ let comments = [
 	{
 		id: 2,
 		text: 'Этот коммент добавлен через код!',
-		likes: 0
-		replies: []
+		likes: 0,
+		replies: [],
 	}
 ];
 
+// инициализация приложения
+const initApp = () => {
+	console.log('Инициализация Comments System');
+
+	// находим элементы дом
+	const commentForm = document.getElementById('comment-form');
+	const commentsSection = document.getElementById('comments');
+	const commentsTextarea = document.getElementById('comments-text');
+}
