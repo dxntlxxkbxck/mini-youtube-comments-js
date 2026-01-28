@@ -51,4 +51,49 @@ const initApp = () => {
 
 		console.log('Новый комментарий добавлен:', newComment);
 	});
-}
+
+	// делегирование событий для всех кнопок
+	commentsSection.addEventListener('click', (event) => {
+		const target = event.target;
+		const commentEl = target.closest('.comment[data-type="comment"]');
+		const replyEl = target.closest('.reply[data-type="reply"]');
+		
+		if (!commentEl && !replyEl) return;
+
+		const element = commentEl || replyEl;
+		const id = parseInt(element.getAttribute('data-id'));
+		const type = element.getAttribute('data-type');
+
+		// обработка лайка
+		if (target.classList.contains('like-btn')) {
+			handleLike(id, type, element);
+		}
+		
+		// обработка удаления
+		if (target.classList.contains('delete-btn')) {
+			handleDelete(id, type);
+		}
+		
+		// обработка кнопки ответить
+		if (target.classList.contains('reply-btn')) {
+			handleReplyToggle(commentEl);
+		}
+		
+		// обработка отправки ответа
+		if (target.textContent === 'Отправить' && 
+			target.parentElement.classList.contains('reply-form')) {
+			handleSubmitReply(commentEl, id);
+		}
+		
+		// обработка отмены ответа
+		if (target.textContent === 'Отмена' && 
+			target.parentElement.classList.contains('reply-form')) {
+			handleReplyToggle(commentEl);
+		}
+	});
+
+	// рендерим начальные комментарии
+	renderInitialComments(commentsSection);
+	
+	console.log('App инициализирован! Комментариев:', comments.length);
+};
