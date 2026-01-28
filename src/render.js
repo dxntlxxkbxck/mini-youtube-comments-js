@@ -99,4 +99,12 @@ export const renderComment = (comment) => {
 	replyForm.appendChild(cancelReplyBtn);
 
 	commentEl.appendChild(replyForm);
+
+	// рендерим существующие ответы
+	comment.replies.forEach(reply => {
+		const replyEl = renderReply(reply);
+		repliesContainer.appendChild(replyEl);
+	});
+
+	// 
 }
