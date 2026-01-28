@@ -1,5 +1,6 @@
+// main.js
 import { createComment, createReply, likeComment, deleteComment } from './comments.js';
-import { renderComment } from './render.js';
+import { renderComment, renderReply } from './render.js';
 
 // данные комментариев в памяти
 let comments = [
@@ -82,7 +83,7 @@ const initApp = () => {
 		// обработка отправки ответа
 		if (target.textContent === 'Отправить' && 
 			target.parentElement.classList.contains('reply-form')) {
-			handleSubmitReply(commentEl, id);
+			handleSubmitReply(commentEl);
 		}
 		
 		// обработка отмены ответа
@@ -101,14 +102,12 @@ const initApp = () => {
 // лайк - обновляет данные и дом
 const handleLike = (id, type, element) => {
 	let updatedComments = comments;
-	let updatedElement = null;
 
 	if (type === 'comment') {
 		// обновляем комментарий
 		updatedComments = comments.map(comment => 
 			comment.id === id ? likeComment(comment) : comment
 		);
-		updatedElement = element;
 	} else {
 		// обновляем ответ
 		updatedComments = comments.map(comment => ({
@@ -117,14 +116,13 @@ const handleLike = (id, type, element) => {
 				reply.id === id ? likeComment(reply) : reply
 			)
 		}));
-		updatedElement = element;
 	}
 
 	// обновляем глобальные данные
 	comments = updatedComments;
 	
 	// обновляем только кнопку лайка в дом
-	const likeBtn = updatedElement.querySelector('.like-btn');
+	const likeBtn = element.querySelector('.like-btn');
 	const likes = parseInt(likeBtn.textContent.match(/\d+/)[0]) + 1;
 	likeBtn.textContent = `👍 Лайк (${likes})`;
 	
@@ -160,11 +158,14 @@ const handleReplyToggle = (commentEl) => {
 };
 
 // отправка ответа
-const handleSubmitReply = (commentEl, parentId) => {
+const handleSubmitReply = (commentEl) => {
 	const replyInput = commentEl.querySelector('.reply-form input');
 	const text = replyInput.value.trim();
 	
 	if (!text) return;
+	
+	// получаем parentId из самого commentEl
+	const parentId = parseInt(commentEl.getAttribute('data-id'));
 	
 	// создаём ответ
 	const newReply = createReply(parentId, text);
