@@ -78,5 +78,9 @@ export const renderComment = (comment) => {
 	const repliesContainer = document.createElement('div');
 	repliesContainer.className = 'replies';
 	commentEl.appendChild(repliesContainer);
-	
+
+	// форма ответа, изначально скрыта
+	const replyForm = document.createElement('div');
+	replyForm.className = 'reply-form small-form';
+	replyForm.style.display = 'none';
 }
