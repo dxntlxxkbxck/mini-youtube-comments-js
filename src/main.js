@@ -27,13 +27,13 @@ const initApp = () => {
 	// находим элементы дом
 	const commentForm = document.getElementById('comment-form');
 	const commentsSection = document.getElementById('comments');
-	const commentTextarea = document.getElementById('comments-text');
+	const commentTextarea = document.getElementById('comment-text');
 
 	// обрабатываем форму добавления комментария
 	commentForm.addEventListener('submit', (event) => {
 		event.preventDefault(); // предотвращаем перезагрузку страницы
 
-		const text = commentTextarea.ariaValueMax.trim();
+		const text = commentTextarea.value.trim();
 		if (!text) return; // игнорируем пустые комменты
 
 		// создаем новый коммент
@@ -126,7 +126,7 @@ const handleLike = (id, type, element) => {
 	// обновляем только кнопку лайка в дом
 	const likeBtn = updatedElement.querySelector('.like-btn');
 	const likes = parseInt(likeBtn.textContent.match(/\d+/)[0]) + 1;
-	likeBtn.textContent = `лайк (${likes})`;
+	likeBtn.textContent = `👍 Лайк (${likes})`;
 	
 	console.log('лайк добавлен для ID:', id);
 };

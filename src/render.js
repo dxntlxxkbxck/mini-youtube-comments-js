@@ -21,7 +21,7 @@ export const renderReply = (reply) => {
 	// кнопка лайка
 	const likeBtn = document.createElement('button');
 	likeBtn.className = 'like-btn';
-	likeBtn.textContent = `Лайк (${reply.likes})`;
+	likeBtn.textContent = `👍 Лайк (${reply.likes})`;
 	actionsEl.appendChild(likeBtn);
 
 	// кнопка удаления
@@ -48,7 +48,7 @@ export const renderComment = (comment) => {
 	const textEl = document.createElement('p');
 	textEl.className = 'comment-text';
 	textEl.textContent = comment.text;
-	comment.appendChild(textEl);
+	commentEl.appendChild(textEl);
 
 	// контейнер для кнопок
 	const actionsEl = document.createElement('div');
@@ -57,13 +57,13 @@ export const renderComment = (comment) => {
 	// кнопка лайка
 	const likeBtn = document.createElement('button');
 	likeBtn.className = 'like-btn';
-	likeBtn.textContent = `Лайк (${comment.likes})`;
+	likeBtn.textContent = `👍 Лайк (${comment.likes})`;
 	actionsEl.appendChild(likeBtn);
 
 	// кнопка ответа
 	const replyBtn = document.createElement('button');
 	replyBtn.className = 'reply-btn';
-	reply.textContent = 'Ответить';
+	replyBtn.textContent = 'Ответить';
 	actionsEl.appendChild(replyBtn);
 
 	// кнопка удаления
@@ -87,15 +87,16 @@ export const renderComment = (comment) => {
 	const replyInput = document.createElement('input');
 	replyInput.type = 'text';
 	replyInput.placeholder = 'Напишите ответ..';
+	replyInput.required = true;
 	replyForm.appendChild(replyInput);
 
 	const submitReplyBtn = document.createElement('button');
-	submitReplyBtn.textContent = 'Ответить';
+	submitReplyBtn.textContent = 'Отправить';
 	replyForm.appendChild(submitReplyBtn);
 
 	const cancelReplyBtn = document.createElement('button');
 	cancelReplyBtn.textContent = 'Отмена';
-	cancelReplyBtn.style.background = '#6d7280'
+	cancelReplyBtn.style.background = '#6b7280'
 	replyForm.appendChild(cancelReplyBtn);
 
 	commentEl.appendChild(replyForm);
