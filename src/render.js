@@ -2,29 +2,24 @@ import { generateId } from './utils.js'
 
 // рендерим один ответ
 export const renderReply = (reply) => {
-	// создаем контейнер
 	const replyEl = document.createElement('div');
 	replyEl.className = 'reply';
 	replyEl.setAttribute('data-id', reply.id);
 	replyEl.setAttribute('data-type', 'reply');
 
-	// текст ответа
 	const textEl = document.createElement('p');
 	textEl.className = 'reply-text';
 	textEl.textContent = reply.text;
 	replyEl.appendChild(textEl);
 
-	// контейнер для кнопок
 	const actionsEl = document.createElement('div');
 	actionsEl.className = 'reply-actions controls';
 
-	// кнопка лайка
 	const likeBtn = document.createElement('button');
-	likeBtn.className = 'like-btn';
-	likeBtn.textContent = `👍 Лайк (${reply.likes})`;
+	likeBtn.className = 'like-btn like';
+	likeBtn.innerHTML = `👍 Лайк <span class="like-count">${reply.likes}</span>`;
 	actionsEl.appendChild(likeBtn);
 
-	// кнопка удаления
 	const deleteBtn = document.createElement('button');
 	deleteBtn.className = 'delete-btn';
 	deleteBtn.textContent = 'Удалить';
@@ -32,41 +27,40 @@ export const renderReply = (reply) => {
 
 	replyEl.appendChild(actionsEl);
 
-	// возвращаем dom
+	likeBtn.addEventListener('click', () => {
+		replyEl.dispatchEvent(new CustomEvent('like', {
+			detail: { id: reply.id, isReply: true, parentId: reply.parentId }
+		}));
+	});
+
 	return replyEl;
 }
 
 // рендер комментария с ответами
 export const renderComment = (comment) => {
-	// создаем контейнер комментария
 	const commentEl = document.createElement('div');
 	commentEl.className = 'comment';
 	commentEl.setAttribute('data-id', comment.id);
 	commentEl.setAttribute('data-type', 'comment');
 
-	// текст комментария
 	const textEl = document.createElement('p');
 	textEl.className = 'comment-text';
 	textEl.textContent = comment.text;
 	commentEl.appendChild(textEl);
 
-	// контейнер для кнопок
 	const actionsEl = document.createElement('div');
 	actionsEl.className = 'comment-actions controls';
 
-	// кнопка лайка
 	const likeBtn = document.createElement('button');
-	likeBtn.className = 'like-btn';
-	likeBtn.textContent = `👍 Лайк (${comment.likes})`;
+	likeBtn.className = 'like-btn like';
+	likeBtn.innerHTML = `👍 Лайк <span class="like-count">${comment.likes}</span>`;
 	actionsEl.appendChild(likeBtn);
 
-	// кнопка ответа
 	const replyBtn = document.createElement('button');
 	replyBtn.className = 'reply-btn';
 	replyBtn.textContent = 'Ответить';
 	actionsEl.appendChild(replyBtn);
 
-	// кнопка удаления
 	const deleteBtn = document.createElement('button');
 	deleteBtn.className = 'delete-btn';
 	deleteBtn.textContent = 'Удалить';
@@ -74,12 +68,10 @@ export const renderComment = (comment) => {
 
 	commentEl.appendChild(actionsEl);
 
-	// контейнер для ответов
 	const repliesContainer = document.createElement('div');
 	repliesContainer.className = 'replies';
 	commentEl.appendChild(repliesContainer);
 
-	// форма ответа, изначально скрыта
 	const replyForm = document.createElement('div');
 	replyForm.className = 'reply-form small-form';
 	replyForm.style.display = 'none';
@@ -96,20 +88,24 @@ export const renderComment = (comment) => {
 
 	const cancelReplyBtn = document.createElement('button');
 	cancelReplyBtn.textContent = 'Отмена';
-	cancelReplyBtn.style.background = '#6b7280'
+	cancelReplyBtn.style.background = '#6b7280';
 	replyForm.appendChild(cancelReplyBtn);
 
 	commentEl.appendChild(replyForm);
 
-	// рендерим существующие ответы
 	comment.replies.forEach(reply => {
 		const replyEl = renderReply(reply);
 		repliesContainer.appendChild(replyEl);
 	});
 
-	// возвращаем дом элемент
+	// событие like
+	likeBtn.addEventListener('click', () => {
+		commentEl.dispatchEvent(new CustomEvent('like', {
+			detail: { id: comment.id, isReply: false }
+		}));
+	});
+
 	return commentEl;
 };
 
-// тесты
 console.log('renderReply и renderComment готовы!');

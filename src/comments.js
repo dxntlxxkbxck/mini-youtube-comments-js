@@ -9,7 +9,6 @@ export const createComment = (text) => {
 	};
 };
 
-// ответ на комментарий
 export const createReply = (parentId, text) => {
 	return {
 		id: generateId(),
@@ -19,7 +18,6 @@ export const createReply = (parentId, text) => {
 	};
 };
 
-// увеличиваем лайки на 1
 export const likeComment = (comment) => {
 	return {
 		...comment,
@@ -27,12 +25,20 @@ export const likeComment = (comment) => {
 	};
 };
 
-// удаляем комментарий с комментами
 export const deleteComment = (comments, id) => {
-	return comments.filter(comment => comment.id !== id);
+	return comments.map(comment => {
+		// если удаляем сам комментарий - исключаем его полностью
+		if (comment.id === id) {
+			return null;
+		}
+		// если удаляем reply внутри этого комментария
+		return {
+			...comment,
+			replies: comment.replies.filter(reply => reply.id !== id)
+		};
+	}).filter(Boolean);  // убираем null (удалённые комментарии)
 };
 
-// тесты
 console.log('createComment("Тест"):', createComment("Тест"));
 console.log('createReply(1, "Ответ"):', createReply(1, "Ответ"));
 console.log('likeComment({id:1, likes:5, text:"test", replies:[]}):', 
