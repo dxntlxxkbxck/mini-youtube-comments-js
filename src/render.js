@@ -54,5 +54,11 @@ export const renderComment = (comment) => {
 	const actionsEl = document.createElement('div');
 	actionsEl.className = 'comment-actions controls';
 
-	//
+	// кнопка лайка
+	const likeBtn = document.createElement('button');
+	likeBtn.className = 'like-btn';
+	likeBtn.textContent = `Лайк (${comment.likes})`;
+	actionsEl.appendChild(likeBtn);
+
+	
 }
