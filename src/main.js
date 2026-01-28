@@ -126,7 +126,29 @@ const handleLike = (id, type, element) => {
 	// обновляем только кнопку лайка в дом
 	const likeBtn = updatedElement.querySelector('.like-btn');
 	const likes = parseInt(likeBtn.textContent.match(/\d+/)[0]) + 1;
-	likeBtn.textContent = `👍 Лайк (${likes})`;
+	likeBtn.textContent = `лайк (${likes})`;
 	
-	console.log('👍 Лайк добавлен для ID:', id);
+	console.log('лайк добавлен для ID:', id);
+};
+
+// удаление - обновляет данные и дом
+const handleDelete = (id, type) => {
+	if (type === 'comment') {
+		// удаляем комментарий и все его ответы
+		comments = deleteComment(comments, id);
+	} else {
+		// удаляем конкретный ответ
+		comments = comments.map(comment => ({
+			...comment,
+			replies: comment.replies.filter(reply => reply.id !== id)
+		}));
+	}
+	
+	// удаляем элемент из дом
+	const element = document.querySelector(`[data-id="${id}"]`);
+	if (element) {
+		element.remove();
+	}
+	
+	console.log('удалён элемент ID:', id);
 };
