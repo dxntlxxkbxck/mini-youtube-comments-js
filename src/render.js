@@ -83,4 +83,20 @@ export const renderComment = (comment) => {
 	const replyForm = document.createElement('div');
 	replyForm.className = 'reply-form small-form';
 	replyForm.style.display = 'none';
+
+	const replyInput = document.createElement('input');
+	replyInput.type = 'text';
+	replyInput.placeholder = 'Напишите ответ..';
+	replyForm.appendChild(replyInput);
+
+	const submitReplyBtn = document.createElement('button');
+	submitReplyBtn.textContent = 'Ответить';
+	replyForm.appendChild(submitReplyBtn);
+
+	const cancelReplyBtn = document.createElement('button');
+	cancelReplyBtn.textContent = 'Отмена';
+	cancelReplyBtn.style.background = '#6d7280'
+	replyForm.appendChild(cancelReplyBtn);
+
+	commentEl.appendChild(replyForm);
 }
