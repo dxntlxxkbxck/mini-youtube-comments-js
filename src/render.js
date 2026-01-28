@@ -76,5 +76,7 @@ export const renderComment = (comment) => {
 
 	// контейнер для ответов
 	const repliesContainer = document.createElement('div');
+	repliesContainer.className = 'replies';
+	commentEl.appendChild(repliesContainer);
 	
 }
