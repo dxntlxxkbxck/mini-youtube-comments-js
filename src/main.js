@@ -61,7 +61,7 @@ const initApp = () => {
 		
 		if (!commentEl && !replyEl) return;
 
-		const element = commentEl || replyEl;
+		const element = replyEl || commentEl;
 		const id = parseInt(element.getAttribute('data-id'));
 		const type = element.getAttribute('data-type');
 
@@ -102,12 +102,14 @@ const initApp = () => {
 // лайк - обновляет данные и дом
 const handleLike = (id, type, element) => {
 	let updatedComments = comments;
+	let likeElement = null;
 
 	if (type === 'comment') {
 		// обновляем комментарий
 		updatedComments = comments.map(comment => 
 			comment.id === id ? likeComment(comment) : comment
 		);
+		likeElement = element;
 	} else {
 		// обновляем ответ
 		updatedComments = comments.map(comment => ({
@@ -116,17 +118,18 @@ const handleLike = (id, type, element) => {
 				reply.id === id ? likeComment(reply) : reply
 			)
 		}));
+		likeElement = element;
 	}
 
 	// обновляем глобальные данные
 	comments = updatedComments;
 	
 	// обновляем только кнопку лайка в дом
-	const likeBtn = element.querySelector('.like-btn');
+	const likeBtn = likeElement.querySelector('.like-btn');
 	const likes = parseInt(likeBtn.textContent.match(/\d+/)[0]) + 1;
 	likeBtn.textContent = `👍 Лайк (${likes})`;
 	
-	console.log('лайк добавлен для ID:', id);
+	console.log('👍 Лайк добавлен для ID:', id);
 };
 
 // удаление - обновляет данные и дом
