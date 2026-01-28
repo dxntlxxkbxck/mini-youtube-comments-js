@@ -97,3 +97,36 @@ const initApp = () => {
 	
 	console.log('App инициализирован! Комментариев:', comments.length);
 };
+
+// лайк - обновляет данные и дом
+const handleLike = (id, type, element) => {
+	let updatedComments = comments;
+	let updatedElement = null;
+
+	if (type === 'comment') {
+		// обновляем комментарий
+		updatedComments = comments.map(comment => 
+			comment.id === id ? likeComment(comment) : comment
+		);
+		updatedElement = element;
+	} else {
+		// обновляем ответ
+		updatedComments = comments.map(comment => ({
+			...comment,
+			replies: comment.replies.map(reply => 
+				reply.id === id ? likeComment(reply) : reply
+			)
+		}));
+		updatedElement = element;
+	}
+
+	// обновляем глобальные данные
+	comments = updatedComments;
+	
+	// обновляем только кнопку лайка в дом
+	const likeBtn = updatedElement.querySelector('.like-btn');
+	const likes = parseInt(likeBtn.textContent.match(/\d+/)[0]) + 1;
+	likeBtn.textContent = `👍 Лайк (${likes})`;
+	
+	console.log('👍 Лайк добавлен для ID:', id);
+};
