@@ -60,5 +60,9 @@ export const renderComment = (comment) => {
 	likeBtn.textContent = `Лайк (${comment.likes})`;
 	actionsEl.appendChild(likeBtn);
 
-	
+	// кнопка ответа
+	const replyBtn = document.createElement('button');
+	replyBtn.className = 'reply-btn';
+	reply.textContent = 'Ответить';
+	actionsEl.appendChild(replyBtn);
 }
